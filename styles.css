@@ -552,8 +552,20 @@ pre {
 .mock-text-inner {
   display: block;
   font-size: 0.65rem;
-  line-height: 1.4;
+  line-height: 1.45;
   color: #1f242d;
+}
+
+.mock-text-fixed {
+  container-type: inline-size;
+  overflow-x: auto;
+}
+
+.mock-line {
+  display: block;
+  white-space: nowrap;
+  font-size: 0.65rem;
+  font-size: clamp(6.8px, 2.45cqi, 10.6px);
 }
 
 .mock-formula {
