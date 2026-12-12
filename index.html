@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DocErr 2027 — ICDAR 2027 Competition on Document Parsing Error Analysis</title>
+  <meta name="description" content="Official landing page for the ICDAR 2027 Competition on Document Parsing Error Analysis (DocErr 2027)." />
+  <meta property="og:title" content="DocErr 2027 — ICDAR 2027 Competition on Document Parsing Error Analysis" />
+  <meta property="og:description" content="An official ICDAR 2027 competition on error detection and error localization in document parsing." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://vtai-doc.github.io/docerr/" />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;600&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#overview">Skip to main content</a>
+
+  <!-- ================= COMPACT COMPETITION HEADER BANNER ================= -->
+  <header class="comp-banner" id="top">
+    <div class="container banner-row">
+      <div class="banner-main">
+        <div class="banner-meta">
+          <span class="venue-badge">ICDAR 2027</span>
+          <span class="comp-name-badge">DocErr 2027</span>
+        </div>
+        <h1 class="banner-title">ICDAR 2027 Competition on Document Parsing Error Analysis</h1>
+      </div>
+      <div class="banner-side">
+        <!-- TODO: add GitHub repository URL for dataset and metrics -->
+        <a href="" class="btn-banner-repo" aria-disabled="true">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= STICKY COMPETITION TAB BAR ================= -->
+  <nav class="comp-tabs-bar" id="compTabsBar" aria-label="Competition Sections">
+    <div class="container tabs-bar-inner">
+      <a href="#top" class="sticky-badges" aria-label="DocErr 2027 — Back to top">
+        <span class="venue-badge">ICDAR 2027</span>
+        <span class="comp-name-badge">DocErr 2027</span>
+      </a>
+      <div class="tabs-scroll" id="primaryNav">
+        <a href="#overview" class="comp-tab active">Overview</a>
+        <a href="#error-lab" class="comp-tab">Error Anatomy</a>
+        <a href="#tasks" class="comp-tab">Tasks</a>
+        <a href="#evaluation" class="comp-tab">Data &amp; Evaluation</a>
+        <a href="#timeline" class="comp-tab">Timeline</a>
+        <a href="#references" class="comp-tab">References</a>
+        <a href="#organizers" class="comp-tab">Organizers</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= COMPETITION WORKSPACE ================= -->
+  <div class="workspace-bg">
+    <div class="container workspace-grid">
+
+      <!-- ==================== MAIN COLUMN ==================== -->
+      <main class="main-col">
+
+        <!-- 1. OVERVIEW -->
+        <section id="overview" class="portal-card">
+          <h2>Overview</h2>
+          <div class="prose">
+            <p>
+              <strong>DocErr 2027</strong> is an ICDAR 2027 competition on automated error analysis in document parsing for VLM transcriptions.
+              Although VLMs produce fluent outputs, subtle errors across text, table, and formula regions often go undetected.
+              Participants are challenged to <strong>detect</strong> and <strong>localize</strong> parsing errors from region images and standardized outputs.
+            </p>
+          </div>
+        </section>
+
+        <!-- 2. ANATOMY OF DOCUMENT PARSING ERRORS -->
+        <section id="error-lab" class="portal-card">
+          <h2>Anatomy of Document Parsing Errors</h2>
+
+          <div class="inspector-frame">
+            <!-- Left: Sample Document Page with 3 Component Regions -->
+            <div class="doc-pane">
+              <div class="doc-pane-bar">
+                <span class="mono-sm">sample_document_page</span>
+                <span class="mono-sm coord-pill" id="liveRegionBadge">component: text</span>
+              </div>
+
+              <div class="doc-sheet-stage">
+                <div class="doc-page hide-inactive-boxes" id="docPage" role="region" aria-label="Sample document with text, table, and formula regions">
+                  <!-- Region 1: Text -->
+                  <button type="button" class="error-box error-box-text active" data-error-id="text" aria-label="Inspect Text Region Errors">
+                    <span class="error-tag">Text</span>
+                    <span class="mock-text-inner">
+                      Hội đồng quản trị (HĐQT) Cầu Gỗ công bố báo cáo định kỳ về hoạt tính &alpha;-amylase ở 30&deg;C trong khoảng 14,7&ndash;14,9 U/mL.
+                    </span>
+                  </button>
+
+                  <!-- Region 2: Table -->
+                  <button type="button" class="error-box error-box-table" data-error-id="table" aria-label="Inspect Table Region Errors">
+                    <span class="error-tag">Table</span>
+                    <table class="mock-table" aria-hidden="true">
+                      <thead>
+                        <tr>
+                          <th rowspan="2">Metric</th>
+                          <th colspan="2">Group A</th>
+                          <th colspan="2">Group B</th>
+                        </tr>
+                        <tr>
+                          <th>Min</th>
+                          <th>Max</th>
+                          <th>Min</th>
+                          <th>Max</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td>Sample 1</td>
+                          <td>14.7</td>
+                          <td>14.9</td>
+                          <td>-</td>
+                          <td>15.2</td>
+                        </tr>
+                        <tr>
+                          <td>Sample 2</td>
+                          <td>12.1</td>
+                          <td>12.4</td>
+                          <td>-</td>
+                          <td>13.0</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </button>
+
+                  <!-- Region 3: Formula -->
+                  <button type="button" class="error-box error-box-formula" data-error-id="formula" aria-label="Inspect Formula Region Errors">
+                    <span class="error-tag">Formula</span>
+                    <span class="mock-formula">
+                      X&#772; = (&sum;<sub>i=1</sub><sup>n</sup> X<sub>i</sub>) / n &nbsp;=&nbsp; 41.875
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Concise Error Preview Card -->
+            <div class="diag-pane" id="diagPanel">
+              <div class="diag-chip-row" role="tablist" aria-label="Select document region type">
+                <button type="button" class="diag-chip active" data-error-id="text" role="tab" aria-selected="true">Text</button>
+                <button type="button" class="diag-chip" data-error-id="table" role="tab" aria-selected="false">Table</button>
+                <button type="button" class="diag-chip" data-error-id="formula" role="tab" aria-selected="false">Formula</button>
+              </div>
+
+              <div class="diag-body" aria-live="polite">
+                <div class="diff-stack">
+                  <div class="diff-box diff-vlm">
+                    <div class="diff-box-head">
+                      <span>Example VLM Output (Highlighted Errors)</span>
+                    </div>
+                    <pre><code id="diagErrOutput">Hội đồng quản trị (<mark class="err-mark">HDQT</mark>) Cầu <mark class="err-mark">Gồ</mark> công bố báo cáo định kỳ về hoạt tính α-<mark class="err-mark err-mark-nl">↵</mark>
+amylase ở 30°C trong khoảng 14,7–14,9 U/mL.</code></pre>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. COMPETITION TASKS & ERROR TAXONOMY -->
+        <section id="tasks" class="portal-card">
+          <h2>Competition Tasks</h2>
+          <p class="card-subtitle">Teams may participate in Track 1, Track 2, or both tracks.</p>
+
+          <div class="task-list">
+            <div class="task-item">
+              <div class="task-top">
+                <span class="task-badge">Track 1</span>
+                <strong>Error Detection</strong>
+                <span class="metric-tag">Detection F1</span>
+              </div>
+              <p>Given a region image and a candidate VLM output, determine whether parsing errors occur and identify the present error categories.</p>
+            </div>
+
+            <div class="task-item">
+              <div class="task-top">
+                <span class="task-badge">Track 2</span>
+                <strong>Error Localization</strong>
+                <span class="metric-tag">Span F1</span>
+              </div>
+              <p>Localize the exact positions (character/token spans) of parsing errors inside the candidate parsed text output.</p>
+            </div>
+          </div>
+
+          <!-- Short Error Scope Overview (Details TBA) -->
+          <div class="sub-block">
+            <div class="sub-block-head">
+              <h3>Covered Region Types</h3>
+              <span class="sub-tba-pill">Full taxonomy TBA</span>
+            </div>
+
+            <div class="tax-grid">
+              <div class="tax-item">
+                <span class="tax-code">Text</span>
+                <h4>Text Regions</h4>
+                <p>Diacritic or character slips, word substitutions, missing or extra text, and line-break errors.</p>
+              </div>
+              <div class="tax-item">
+                <span class="tax-code">Table</span>
+                <h4>Table Regions</h4>
+                <p>Row or column structure mismatches, merged cell/header tag errors, and cell text errors.</p>
+              </div>
+              <div class="tax-item">
+                <span class="tax-code">Formula</span>
+                <h4>Formula Regions</h4>
+                <p>Wrong, missing, or extra math symbols, operators, subscripts/superscripts, and breaks.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. DATA, EVALUATION & RULES -->
+        <section id="evaluation" class="portal-card">
+          <h2>Data, Evaluation &amp; Rules</h2>
+          <div class="empty-state">
+            <p>TBD.</p>
+          </div>
+        </section>
+
+        <!-- 5. TIMELINE -->
+        <section id="timeline" class="portal-card">
+          <h2>Timeline</h2>
+          <p class="card-subtitle">All deadlines are 23:59 AoE.</p>
+
+          <div class="table-wrap">
+            <table class="portal-table">
+              <thead>
+                <tr>
+                  <th>Milestone</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Website Launch &amp; Call for Participation</strong></td>
+                  <td class="mono-cell">13 Dec 2026</td>
+                  <td><span class="status-tag">Upcoming</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Training &amp; Public Test Data Release</strong></td>
+                  <td class="mono-cell">11 Jan 2027</td>
+                  <td><span class="status-tag">Upcoming</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Private Test Data Release</strong></td>
+                  <td class="mono-cell">20 Mar 2027</td>
+                  <td><span class="status-tag">Upcoming</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Final Submission &amp; System Descriptions</strong></td>
+                  <td class="mono-cell">28 Mar 2027</td>
+                  <td><span class="status-tag">Upcoming</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 6. REFERENCES & ORGANIZERS (EMPTY / TBA) -->
+        <div class="tba-row">
+          <section id="references" class="portal-card">
+            <h2>References</h2>
+            <div class="empty-state">
+              <p>To be announced.</p>
+            </div>
+          </section>
+
+          <section id="organizers" class="portal-card">
+            <h2>Organizers</h2>
+            <div class="empty-state">
+              <p>To be announced.</p>
+            </div>
+          </section>
+        </div>
+
+      </main>
+
+      <!-- ==================== COMPACT STICKY SIDEBAR ==================== -->
+      <aside class="sidebar-col" aria-label="Competition Summary">
+        <div class="sidebar-sticky">
+          <div class="side-card">
+            <div class="side-card-head">
+              <h3>Competition Info</h3>
+              <span class="status-tag">Upcoming</span>
+            </div>
+
+            <dl class="facts-list">
+              <div>
+                <dt>Venue</dt>
+                <dd>ICDAR 2027</dd>
+              </div>
+              <div>
+                <dt>Tracks</dt>
+                <dd>2 Official Tracks</dd>
+              </div>
+              <div>
+                <dt>Next Milestone</dt>
+                <dd>13 Dec 2026 (Launch)</dd>
+              </div>
+              <div>
+                <dt>Timezone</dt>
+                <dd>23:59 AoE</dd>
+              </div>
+            </dl>
+
+            <div class="side-actions">
+              <button type="button" class="btn-side-disabled" disabled aria-disabled="true">Registration (Upcoming)</button>
+              <!-- TODO: add GitHub repository URL for dataset and metrics -->
+              <a href="" class="btn-side-primary" aria-disabled="true">
+                GitHub Repository &nearr;
+              </a>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>DocErr 2027</strong> &mdash; ICDAR 2027 Competition on Document Parsing Error Analysis</span>
+    </div>
+  </footer>
+
+  <!-- Floating Back-to-Top Button -->
+  <button type="button" class="back-to-top" id="backToTopBtn" aria-label="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5"/>
+      <path d="M5 12l7-7 7 7"/>
+    </svg>
+  </button>
+
+  <script src="./script.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="brandRed" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F51040"/>
+      <stop offset="55%" stop-color="#D7002E"/>
+      <stop offset="100%" stop-color="#A80023"/>
+    </linearGradient>
+    <clipPath id="lensClip">
+      <circle cx="41" cy="40" r="10.2"/>
+    </clipPath>
+  </defs>
+
+  <!-- Official Red Rounded Badge -->
+  <rect width="64" height="64" rx="14" fill="url(#brandRed)"/>
+
+  <!-- Document Page -->
+  <path d="M14 10h20l10 10v30a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z" fill="#FFFFFF"/>
+  <path d="M34 10v10h10" fill="#F5C2CE"/>
+
+  <!-- Document Text Lines -->
+  <rect x="16" y="23" width="17" height="3" rx="1.5" fill="#1A1D24"/>
+  <rect x="16" y="30" width="21" height="3" rx="1.5" fill="#9AA1AE"/>
+  <rect x="16" y="37" width="12" height="3" rx="1.5" fill="#9AA1AE"/>
+  <rect x="16" y="44" width="14" height="3" rx="1.5" fill="#CBD0D9"/>
+
+  <!-- Magnifying Glass Handle (with crisp white halo) -->
+  <line x1="48.8" y1="47.8" x2="57.2" y2="56.2" stroke="#FFFFFF" stroke-width="8.5" stroke-linecap="round"/>
+  <line x1="48.8" y1="47.8" x2="57.2" y2="56.2" stroke="#1A1D24" stroke-width="4.8" stroke-linecap="round"/>
+
+  <!-- Magnifying Glass Lens (with crisp white halo) -->
+  <circle cx="41" cy="40" r="12.2" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2.5"/>
+  <circle cx="41" cy="40" r="10.2" fill="#FFF2F5"/>
+
+  <!-- Highlighted Red Error Span Detected Inside Lens -->
+  <g clip-path="url(#lensClip)">
+    <rect x="33.5" y="37.2" width="15" height="5.6" rx="2" fill="#FFD1DC"/>
+    <rect x="35" y="38.8" width="12" height="2.6" rx="1.3" fill="#EE0033"/>
+  </g>
+
+  <!-- Lens Rim -->
+  <circle cx="41" cy="40" r="10.8" stroke="#1A1D24" stroke-width="3.6"/>
+</svg>
