@@ -12,9 +12,7 @@
         { text: "HDQT", err: true },
         { text: ") Cầu " },
         { text: "Gồ", err: true },
-        { text: " công bố báo cáo định kỳ về hoạt tính α-" },
-        { text: "↵", err: true, nl: true },
-        { text: "\namylase ở 30°C trong khoảng 14,7–14,9 U/mL." }
+        { text: " công bố báo cáo định kỳ về hoạt tính α-amylase ở 30°C trong khoảng 14,7–14,9 U/mL." }
       ]
     },
     table: {
